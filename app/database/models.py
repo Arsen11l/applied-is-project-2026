@@ -38,7 +38,10 @@ class Product(SQLModel, table=True):
 
     category: Optional[Category] = Relationship(back_populates="products")
     supplier: Optional[Supplier] = Relationship(back_populates="products")
-    transactions: List["Transaction"] = Relationship(back_populates="product")
+    transactions: List["Transaction"] = Relationship(
+        back_populates="product",
+        sa_relationship_kwargs={"cascade": "all, delete-orphan"},
+    )
 
 
 class Transaction(SQLModel, table=True):

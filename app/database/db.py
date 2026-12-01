@@ -1,6 +1,7 @@
 from sqlmodel import Session, SQLModel, create_engine
 
-from app.database.models import Category, Product, Supplier, Transaction
+# Импорт моделей нужен, чтобы create_all увидел все таблицы
+from app.database.models import Category, Product, Supplier, Transaction  # noqa: F401
 
 sqlite_url = "sqlite:///database.db"
 engine = create_engine(sqlite_url, echo=True)
